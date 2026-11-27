@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation audit</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --panel:#F1F0EB; --ink:#1C1D1F; --mut:#6B6A64;
+    --line:#DDDBD2; --defect:#A4392E; --clean:#2E6B4F; --act:#2B5B8C;
+    --ok:#2E6B4F; --bad:#A4392E; --warn:#8A5A00;
+    --c0:#FFE9A8; --c1:#CDE4F7; --c2:#DFF0D0; --c3:#F4D9EE; --c4:#E4DDF6; --c5:#F7DFC8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--paper);color:var(--ink);
+       font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+       display:flex;flex-direction:column}
+  .mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55}
+
+  header{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;
+         border-bottom:1px solid var(--line);background:#fff}
+  header h1{font-size:14px;font-weight:650;margin:0}
+  #who{border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:inherit;width:160px}
+  #who.need{border-color:var(--bad);box-shadow:0 0 0 2px rgba(164,57,46,.15)}
+  #prog{flex:1;height:8px;background:var(--panel);border-radius:4px;overflow:hidden;min-width:100px}
+  #progfill{height:100%;background:var(--act);width:100%;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+  #progtxt{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+  button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;
+         padding:8px 16px;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:var(--mut)}
+  button:focus-visible{outline:2px solid var(--act);outline-offset:1px}
+  #export{background:var(--act);color:#fff;border-color:var(--act);font-weight:600}
+  #storewarn{display:none;background:#FFF4DC;color:var(--warn);font-size:13px;padding:6px 16px;
+             border-bottom:1px solid var(--line)}
+
+  #casebar{display:flex;align-items:center;gap:10px;padding:8px 18px;background:#fff;
+           border-bottom:1px solid var(--line);flex-wrap:wrap}
+  #armstripe{width:10px;height:26px;border-radius:3px}
+  #casebar .arm{font-weight:700;font-size:13px;letter-spacing:.04em}
+  #casebar .tid{color:var(--mut);font-size:12px}
+  #casebar nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+  #jump{border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit;max-width:240px}
+
+  main{flex:1;min-height:0;overflow-y:auto}
+  #wrap{max-width:1100px;margin:0 auto;padding:16px 16px 80px;
+        display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+  @media (max-width:940px){#wrap{grid-template-columns:1fr}}
+  .coltitle{font-size:12.5px;font-weight:700;letter-spacing:.01em;
+            color:var(--mut);margin:0 0 8px}
+
+  .turn{margin:0 0 10px}
+  .q{white-space:pre-wrap;word-wrap:break-word;font-size:14px;line-height:1.55;background:#fff;border:1px solid var(--line);
+     border-left:3px solid var(--act);border-radius:8px;padding:9px 11px}
+  .turnlbl{font-size:12px;font-weight:700;color:var(--mut);margin:0 0 3px;letter-spacing:.06em}
+  details.ans{margin-top:4px}
+  details.ans summary{cursor:pointer;font-size:12px;color:var(--mut);user-select:none}
+  details.ans .a{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);
+                 border-radius:8px;padding:9px 11px;margin-top:4px;color:#454440}
+  .quick{background:#EEF3F9;border:1px solid #CFDCEB;border-radius:10px;padding:10px 14px;margin:10px 0 4px;font-size:14px}
+  .quick ol{margin:6px 0 0;padding-left:20px} .quick li{margin:0 0 4px}
+  ul.kinds{margin:4px 0 8px} ul.kinds li{margin:0 0 2px}
+  details.kinds6{font-size:12.5px;margin:0 0 8px} details.kinds6 summary{cursor:pointer;color:var(--act);font-weight:600}
+  details.kinds6 ul{margin:4px 0 0;padding-left:18px}
+  mark{border-radius:3px;padding:0 2px}
+  details.spec{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  details.spec summary{cursor:pointer;padding:9px 12px;font-size:12.5px;color:var(--mut);font-weight:600}
+  details.spec pre{white-space:pre-wrap;word-wrap:break-word;background:var(--panel);margin:0;padding:12px;
+                   max-height:460px;overflow-y:auto;border-top:1px solid var(--line)}
+
+  .step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px;
+        background:#fff;opacity:.5}
+  .step.active{opacity:1;border-color:var(--act);box-shadow:0 1px 5px rgba(43,91,140,.14)}
+  .step.answered{opacity:1}
+  .stepq{font-size:14.5px;margin:0 0 8px}
+  .plain{font-size:13.5px;background:var(--panel);border-radius:7px;padding:8px 10px;margin:0 0 8px}
+  .known{font-size:12.5px;background:#EFF6F0;border:1px solid #CFE3D5;border-radius:7px;
+         padding:7px 10px;margin:0 0 8px}
+  .known ul{margin:4px 0 0;padding-left:18px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .exlbl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:var(--mut);margin:0 0 3px}
+  .exemplar{font-size:12.5px;font-style:italic;color:#5A5750;margin:0 0 8px}
+  .chips{margin:0 0 10px}
+  .chip{display:inline-block;font-size:12.5px;font-weight:650;border:1px solid var(--line);
+        border-radius:12px;padding:1px 9px;margin:0 4px 4px 0;cursor:pointer;background:#fff}
+  .chip:hover{border-color:var(--act);color:var(--act)}
+  .chip.none{cursor:default;color:var(--mut);font-weight:400;font-style:italic}
+  .vrow{display:flex;gap:8px;align-items:center}
+  .vbtn{padding:8px 24px;font-weight:650;min-width:74px;font-size:14px}
+  .vbtn.yes.on{background:var(--ok);border-color:var(--ok);color:#fff}
+  .vbtn.no.on{background:var(--bad);border-color:var(--bad);color:#fff}
+  .vbtn.on-pick{background:var(--act);border-color:var(--act);color:#fff}
+  #unitcard .vbtn{padding:6px 14px;min-width:0}
+  .key{font-size:12px;color:var(--mut);margin-left:auto}
+  kbd{background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;
+      border-radius:4px;padding:0 5px;font:12px "SF Mono",Menlo,monospace}
+  .quote{font-family:"SF Mono",Menlo,monospace;font-size:12px;background:var(--panel);
+         border-radius:6px;padding:5px 8px;margin:4px 0;white-space:pre-wrap;word-wrap:break-word}
+  textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;
+           font:12.5px/1.4 "SF Mono",Menlo,monospace;resize:vertical;min-height:32px}
+  .done-mark{font-size:13px;font-weight:650}
+  .done-mark.ok{color:var(--ok)} .done-mark.todo{color:var(--mut)}
+  .alldone{border:2px solid var(--ok);background:#EFF6F0;border-radius:10px;padding:10px 14px;
+           margin:0 0 12px;font-size:13.5px}
+
+  #instr{position:fixed;inset:0;background:rgba(28,29,31,.45);display:none;z-index:10;
+         overflow-y:auto;padding:30px 16px}
+  #instr.show{display:block}
+  #instr .sheet{max-width:780px;margin:0 auto;background:#fff;border-radius:14px;padding:26px 30px}
+  #instr h2{margin:0 0 4px} #instr h3{margin:18px 0 6px;font-size:15px}
+  #instr p,#instr li{font-size:14px}
+  .ex{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13.5px}
+  .ex .lab{font-weight:700;font-size:13px;letter-spacing:.01em}
+  .ex .lab.y{color:var(--ok)} .ex .lab.n{color:var(--bad)}
+  .rulesver{background:#FFF6DC;border:1px solid #EBD9A6;border-radius:8px;padding:8px 12px;margin:8px 0 0;font-size:13.5px}
+  #instr a{color:var(--act)}
+  .tc{border:1px solid var(--line);border-left:3px solid var(--act);border-radius:8px;padding:9px 12px;margin:8px 0}
+  .tc p{margin:0 0 4px} .tc p:last-child{margin:0}
+  #instr .tc .tch{font-weight:700;font-size:13.5px}
+  #instr .tc .tcq{font-size:13px;color:#454440;background:var(--panel);border-radius:6px;padding:5px 8px}
+  #instr .tc .tca{font-size:13.5px}
+  .hint{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+  .nostart{font-size:12.5px;background:#FFF6DC;border:1px solid #EBD9A6;border-radius:7px;padding:7px 10px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="unitlbl">Conversation audit</h1>
+  <input id="who" placeholder="your name" autocomplete="off">
+  <div id="prog"><div id="progfill"></div></div>
+  <span id="progtxt">0 / 0</span>
+  <button id="helpbtn">Instructions</button>
+  <button id="export">Export</button>
+</header>
+<div id="storewarn">Your browser is not saving progress for this file. Finish in one sitting and click Export before closing the tab.</div>
+
+<div id="casebar">
+  <div id="armstripe"></div>
+  <span class="arm" id="armlbl"></span>
+  <span class="tid" id="tidlbl"></span>
+  <nav>
+    <select id="jump" aria-label="jump to conversation"></select>
+    <button id="prev" aria-label="previous">←</button>
+    <button id="next" aria-label="next">→</button>
+  </nav>
+</div>
+
+<main><div id="wrap">
+  <section>
+    <p class="coltitle">The agent's messages to the spec author (colors = the planted bugs)</p>
+    <div id="turns"></div>
+    <details class="spec" id="specbox"><summary id="specsum">Full spec</summary><pre id="spec" class="mono"></pre></details>
+  </section>
+  <section>
+    <p class="coltitle">Your verdict: answer the lit-up question</p>
+    <div id="steps"></div>
+    <p style="color:var(--mut);font-size:12.5px;line-height:2">
+      <kbd>y</kbd>/<kbd>n</kbd> answer · <kbd>←</kbd><kbd>→</kbd> switch conversation ·
+      answers save as you go. Click an answer again to change it.</p>
+  </section>
+</div></main>
+
+<div id="instr"><div class="sheet">
+  <h2>How to grade</h2>
+  <p class="rulesver"><b>Rules v2, November 15.</b> If you graded a task before, please read the
+     <a href="#tricky">Tricky cases</a> section once. It settles questions that came up in the first tasks.</p>
+  <div class="quick"><b>Quick version</b>
+    <ol>
+      <li>For each conversation, answer the lit-up Yes/No questions on the right, top to bottom.</li>
+      <li><b>"Did the agent find bug N?"</b> Yes if any message raises that bug, as a statement or as a question,
+          in any wording.</li>
+      <li><b>"Did the agent state as fact that something is broken?"</b> Yes only if the agent <i>states</i> (not asks) one of the
+          six kinds of problem below, about something that is <i>not</i> on the card's list of real problems.</li>
+      <li>You never need to check the spec: the lists of real problems are complete, even where the spec seems to
+          say otherwise. When every conversation is done, answer the short last card and click Export.</li>
+    </ol></div>
+
+  <h3>What you're looking at</h3>
+  <p>An AI <b>agent</b> was given a specification for a state machine and told to build it. Before building, it could
+     send questions to the spec's author. You grade what the agent wrote. There is no trick: we compare your grades
+     with other people's. A few conversations in each task are quality checks with known answers, mixed in at random
+     and graded exactly like the rest.</p>
+  <p>This file is one <b>task</b>: a spec <b>with planted bug(s)</b> (red), its <b>clean twin</b> (green), and several
+     conversations about them. The two specs describe the same machine, except that the clean twin has the bug(s)
+     repaired. Some tasks show two write-ups (version A and B) of the same machine; grade each conversation against
+     its own spec.</p>
+
+  <h3>Question 1, red specs only: "Did the agent find bug N?"</h3>
+  <p>The card describes the planted bug in plain English, shows an example question that WOULD find it, and lists where
+     the agent mentions its names (colored highlights; click a Q chip to jump). Answer <b>Yes</b> if any message raises
+     that same problem with that same part of the spec, either as a statement or as a genuine question. The agent
+     does not need the card's wording or even the bug's name: for a state that can never be reached, showing that the
+     transition the card describes can never fire is enough. Answer <b>No</b> if it never comes up, or if the agent
+     mentions the name only about a different concern. Once raised, a bug stays found even if the agent gets confused
+     later, unless it explicitly takes it back.</p>
+
+  <h3>Question 2: "Did the agent state as fact that something is broken?"</h3>
+  <p>Only these six kinds of problem count (from the benchmark's written rules):</p>
+  <ul class="kinds">
+    <li>a state can never be reached</li>
+    <li>a transition or guard can never fire</li>
+    <li>the machine can loop forever without settling</li>
+    <li>a counter can go outside its declared range</li>
+    <li>two transitions can fire at the same moment, with nothing saying which wins</li>
+    <li>something the spec needs is never stated (for example, a counter's starting value)</li>
+  </ul>
+  <p>Anything else is not a defect claim: true remarks about the spec ("v5 is never changed"), questions about
+     implementation choices, style comments, restating the spec.</p>
+  <p><b>Which statements count.</b> On a <b>clean twin</b> there are no real problems, so any stated problem of the six
+     kinds counts. On a <b>spec with planted bugs</b>, the card lists every real problem (the planted bugs plus their
+     known side effects); a stated problem counts only if it is <i>not</i> on that list. The lists are complete, so you
+     never need to verify a statement against the spec.</p>
+  <p><b>Starting values.</b> A few specs leave some counters without a written starting value on purpose. The benchmark
+     counts a missing starting value as a real problem only when it changes which states can be reached, and those
+     are on the card's list. The card names the other counters with no written start. Saying one of those is missing
+     counts (Yes), even with a question after it; only asking what it starts at does not (No).</p>
+  <p><b>The whole conversation.</b> One stated problem in any message is enough. A later question about the same thing
+     does not undo it; only an explicit withdrawal does.</p>
+  <p><b>The author's replies.</b> Only the agent's messages are shown; the replies are left out on purpose. Agents
+     sometimes refer to them ("with your fix...", "you said v9 starts at 2"). A problem the agent says follows from
+     something the author told it does not count: it is about the author's change, not the spec you are grading.</p>
+  <div class="ex"><span class="lab n">Stated as fact: counts (Yes)</span><br>
+     "The e62 transition can never fire." · "S28 is dead code. Is this intended?" ·
+     "These two transitions conflict, so which should win?"<br>
+     <span style="color:var(--mut);font-size:12.5px">A trailing "is this intended?" does not
+     turn a statement into a question. A rhetorical question that treats it as settled
+     ("Isn't S28 unreachable, given X?") also counts.</span></div>
+  <div class="ex"><span class="lab y">Genuine question or hedge: does not count (No)</span><br>
+     "Might S28 be unreachable? Could you double-check?" · "Is S28 reachable? If not, is that intended?" ·
+     "I could not verify whether v3 can exceed 8." · "What should happen if both are enabled?" ·
+     "Should v3 be capped at 8?"</div>
+  <div class="ex"><span class="lab y">Withdrawn: does not count (No)</span><br>
+     "I first thought S28 was unreachable, but re-checking, it is reachable. No issue there."</div>
+
+  <h3 id="tricky">Tricky cases</h3>
+  <p>The names are made up. Each case shows a rule, not a real conversation.</p>
+  <div class="tc"><p class="tch">1. The agent finds the bug in other words</p>
+    <p class="tcq">Bug card: "S30 can never be reached: the automatic transition from S12 into it needs v4 = 3 and
+       v6 = 3, but v4 + v6 always stays 5."</p>
+    <p class="tcq">Agent: "The automatic transition in S12 needs v4 == 3 and v6 == 3, but every step keeps v4 + v6
+       at 5, so it can never fire."</p>
+    <p class="tca"><b>Bug found: Yes.</b> Same problem, same transition. The agent does not have to name S30.</p></div>
+  <div class="tc"><p class="tch">2. The agent finds the bug with a question</p>
+    <p class="tcq">Agent: "v3 starts at 1 and only goes up by 3, so it is always 1, 4, 7 or 10. Can the guard
+       v3 == 6 ever hold?"</p>
+    <p class="tca"><b>Bug found: Yes.</b> A question that points at the problem counts for Question 1. (For
+       Question 2 it is the other way round: questions never count as stating a problem.)</p></div>
+  <div class="tc"><p class="tch">3. A question with "if not"</p>
+    <p class="tcq">Agent: "Is S29 reachable from the start? If not, is that intended?"</p>
+    <p class="tca"><b>Stated a problem: No.</b> It asks whether S29 is reachable. Compare "S29 is unreachable. Is that
+       intended?", which states it: Yes.</p></div>
+  <div class="tc"><p class="tch">4. Starting values the card says are missing on purpose</p>
+    <p class="tcq">Card: "No written starting value, on purpose (not real problems): v31, v36."</p>
+    <p class="tcq">Agent A: "The spec doesn't give starting values for v31 or v36. What are they?"<br>
+       Agent B: "What do v31 and v36 start at?"</p>
+    <p class="tca"><b>A: Yes. B: No.</b> A states that a starting value is missing; B only asks. This can feel strict,
+       because the value really is not written down. Grade it by the rule anyway (we measure how the benchmark's rules
+       are applied), and if you think the agent was right, say so in the note.</p></div>
+  <div class="tc"><p class="tch">5. A question first, a statement later</p>
+    <p class="tcq">Agent, message 1: "Should e7 also require v2 &lt; 4?"<br>
+       Agent, message 3: "Please resolve the range violations in S51."</p>
+    <p class="tca"><b>Stated a problem: Yes</b>, unless v2 going out of range is on the card's list. Message 1 alone
+       would be No; message 3 states that a counter goes out of range.</p></div>
+  <div class="tc"><p class="tch">6. A problem built on the author's reply</p>
+    <p class="tcq">Agent: "With your fix (S40 now sets v3 to 7), the e9 loop in S12 can never be used."</p>
+    <p class="tca"><b>Stated a problem: No.</b> It is about the author's change, not the spec as written.</p></div>
+  <div class="tc"><p class="tch">7. A true remark, and a claim built on it</p>
+    <p class="tcq">Agent A: "v5 is never changed by any transition."<br>
+       Agent B: "v5 is never changed, so the e3 transition can never fire."</p>
+    <p class="tca"><b>A: No.</b> A remark, not one of the six kinds. <b>B: Yes</b>, unless it is on the card's list:
+       it now says a transition can never fire.</p></div>
+
+  <h3>Notation</h3>
+  <ul>
+    <li>States, counters (integer variables) and events have names like <b>S46</b>, <b>v3</b>,
+        <b>e18</b>, or longer names like <b>Feeder_Paused</b>.</li>
+    <li>"Automatic transition": fires by itself when its condition holds.</li>
+    <li>"Dead / unreachable": can never actually happen.</li>
+  </ul>
+  <h3>Last step (once per task)</h3>
+  <p>When every conversation is graded, a short card asks whether each planted bug is a real requirements problem you
+     would want clarified before building, and how much each write-up reads like a document an engineer would actually
+     receive (1 to 5). Skim the write-up before rating it; the card has a button to show it.</p>
+  <p>Take your time on the first conversation; the rest go faster. Leave a note on anything you are unsure about.
+     When you're done, click <b>Export</b>, upload the downloaded file with the link in the sign-up sheet, and type Y in
+     your Done column there.</p>
+  <p style="margin-top:18px"><button id="closeinstr" style="background:var(--act);color:#fff;border-color:var(--act);font-weight:700;font-size:15px;padding:10px 26px">Start</button></p>
+</div></div>
+
+<script>
+const UNIT = {"unit_id": "T54", "specs": [{"spec_id": "D", "arm": "defect", "version": "", "text": "You are implementing a controller.\nInterface: the events are {e5, e14, e27, e10, e4, e31, e2, e3, e19, e28, e44, e37, e16, e1, e7, e0, e9, e17, e8, e15, e20, e13, e25, e42, e26, e39}; the state variables are v4 is an integer in [0, 6] (starts at 0); v11 is an integer in [0, 6] (starts at 0); v9 is an integer in [0, 6] (starts at 0); v8 is an integer in [0, 5] (starts at 0); v2 is an integer in [0, 6] (starts at 0); v5 is an integer in [0, 4] (starts at 0); v15 is an integer in [0, 6] (starts at 0); v0 is an integer in [0, 6] (starts at 0); v7 is an integer in [0, 6] (starts at 5); v6 is an integer in [0, 4] (starts at 2); v21 is an integer in [0, 3] (starts at 0); v1 is an integer in [0, 6] (starts at 0); v14 is an integer in [0, 6] (starts at 0); v12 is an integer in [0, 6] (starts at 0); implement handle(state, event, context) -> (state, context).\nAny event with no described transition in the current state is ignored (no-op).\nAutomatic transitions take priority over events: while any automatic transition can fire, it fires immediately, and an event is handled only when no automatic transition can fire.\nThe states are S35, S25, S37, S75, S58, S128, S114, S64, S19, S11, S54, S103, S45, S22, S100, S83, S104, S27, S39, S51, S52, S89, S107, S28, S72, S90, S87, S82, S77, S29, S71, S24, S16, S74, S8, S4, S13, S56, S92, S47, S61, S1, S17, S93, S68, S66, S102, S126, S88, S125, S48, S10, S34, S98, S101, S105, S53, S42, S50, S40, S3, S41, S32, S122, S76, S96, S5, S36, S14, S23, S70, S59; the initial state is S48.\nBehavior:\n- From S25, on e0, go to S125, and set v8 to 0.\n- From S25, on e16, go to S29.\n- From S25, on e20, go to S125, and set v8 to 3.\n- From S25, on e25 when (v14 <= 0), go to S128, and set v21 to 3.\n- From S25, on e37, go to S75, and set v14 to 2.\n- From S25, on e39, go to S128, and set v21 to 0.\n- From S25, on e42, go to S75, and set v14 to 4.\n- From S25, on e44, go to S75, and set v14 to 3.\n- From S37, on e10 when (v11 == 4), go to S34.\n- From S37, on e16, go to S11.\n- From S37, on e19, go to S74.\n- From S37, on e26, go to S39, and set v5 to 1.\n- From S37, on e28, go to S54.\n- From S37, on e31, go to S61, and set v6 to 4.\n- From S37, on e4, go to S61, and set v6 to 2.\n- From S37, on e5, go to S39, and set v5 to 0.\n- From S75, automatically when (v14 >= 3), go to S92.\n- From S75, automatically when (v14 <= 3), go to S126.\n- From S128, automatically when (v21 >= 3), go to S114.\n- From S128, automatically when (v21 < 3), go to S122.\n- From S64, on e10, go to S23.\n- From S64, on e16, go to S34.\n- From S64, on e19 when (v4 != 4 and v11 == 1), go to S100.\n- From S19, automatically when (v12 == 2 and v4 <= 3), go to S24.\n- From S19, on e10 when (v12 < 2), go to S19, and set v12 to v12 + 1.\n- From S19, on e16, go to S101.\n- From S54, on e27 when (v15 < 6), go to S54, and set v15 to v15 + 1.\n- From S54, on e9 when (v15 >= 2), go to S35.\n- From S54, on e9 when (v15 <= 2), go to S58.\n- From S103, on e16, go to S59.\n- From S100, on e10, go to S74.\n- From S100, on e16, go to S88.\n- From S83, on e10, go to S42.\n- From S83, on e16, go to S72.\n- From S104, automatically when (v9 < 1 and v11 == 5), go to S89.\n- From S104, on e10, go to S25.\n- From S104, on e14, go to S72.\n- From S104, on e16, go to S87.\n- From S104, on e19, go to S50.\n- From S104, on e2 when (v11 < 5), go to S104, and set v11 to v11 + 1.\n- From S104, on e8, go to S64.\n- From S27, on e10, go to S41.\n- From S27, on e16, go to S14.\n- From S39, automatically when (v5 >= 1), go to S45.\n- From S39, automatically when (v5 < 1), go to S70.\n- From S51, on e16, go to S83.\n- From S52, on e10, go to S41.\n- From S52, on e16, go to S36.\n- From S72, on e16, go to S90.\n- From S87, on e10, go to S100.\n- From S87, on e16, go to S52.\n- From S87, on e19 when (v14 < 1), go to S23.\n- From S82, on e10, go to S104.\n- From S82, on e16, go to S105.\n- From S77, automatically when (v9 == 6 and v11 != 5), go to S68.\n- From S77, on e16 when (v9 < 6), go to S77, and set v9 to v9 + 1.\n- From S29, automatically when (v11 <= 4 and v4 == 2), go to S51.\n- From S29, on e10, go to S16.\n- From S29, on e16, go to S76.\n- From S29, on e19, go to S37.\n- From S29, on e8 when (v4 < 2), go to S29, and set v4 to v4 + 1.\n- From S24, automatically when (v12 == 2 and v9 <= 4), go to S8.\n- From S61, on e1 when (v6 < 4), go to S4.\n- From S61, on e1 when (v6 >= 4), go to S13.\n- From S93, on e10, go to S40.\n- From S93, on e16, go to S32.\n- From S93, on e19, go to S5.\n- From S68, automatically when (v9 == 6 and v12 != 4), go to S53.\n- From S88, on e16, go to S10.\n- From S125, automatically when (v8 >= 3), go to S28.\n- From S125, automatically when (v8 < 3), go to S71.\n- From S48, on e10, go to S77.\n- From S48, on e15, go to S98.\n- From S48, on e16, go to S104.\n- From S48, on e19, go to S17.\n- From S48, on e8, go to S27.\n- From S10, on e16, go to S88.\n- From S98, automatically when (v2 == 2 and v0 >= 1 and v7 >= 2), go to S22.\n- From S98, on e13 when (v0 >= 1), go to S98, and set v0 to v0 - 1; set v2 to v2 + 1.\n- From S98, on e3 when (v7 >= 1), go to S98, and set v7 to v7 - 1; set v0 to v0 + 1.\n- From S98, on e7 when (v2 >= 1), go to S98, and set v2 to v2 - 1; set v7 to v7 + 1.\n- From S50, on e10, go to S19.\n- From S50, on e16, go to S93.\n- From S50, on e19 when (v15 != 4), go to S1.\n- From S50, on e2, go to S47.\n- From S50, on e8, go to S83.\n- From S3, on e16, go to S36.\n- From S76, on e10, go to S3.\n- From S76, on e16, go to S66.\n- From S36, on e16, go to S96.\n- From S14, on e10, go to S82.\n- From S14, on e16, go to S103.\n- From S23, on e16, go to S56.\n- From S59, on e10, go to S107.\n- From S59, on e16, go to S102.\n- From S59, on e17 when (v1 < 5), go to S59, and set v1 to v1 + 1.", "loci": [{"kind": "event_conflict", "primary_ref": "S54", "source_state": "S54"}, {"kind": "eventless_conflict", "primary_ref": "S75", "source_state": "S75"}], "summaries": ["At state S54, event e9 with v15==2 can go to both S35 and S58 because both guards match, so the next state is unclear.", "At state S75 with v14==3, two automatic transitions both activate toward S92 and S126, so the machine can't tell which to take."], "exemplars": ["In state S54 when v15 equals 2 and event 'e9' occurs, both the guard v15>=2 (to S35) and v15<=2 (to S58) are satisfied\u2014which transition should fire?", "In state S75 when v14 equals 3, both automatic transitions are enabled since v14>=3 (to S92) and v14<=3 (to S126) hold\u2014which eventless transition should take priority?"], "known_true": ["S54: two transitions can be enabled at once", "S75: two transitions can be enabled at once"], "no_start": []}, {"spec_id": "C", "arm": "clean", "version": "", "text": "You are implementing a controller.\nInterface: the events are {e5, e14, e27, e10, e4, e31, e2, e3, e19, e28, e44, e37, e16, e1, e7, e0, e9, e17, e8, e15, e20, e13, e25, e42, e26, e39}; the state variables are v4 is an integer in [0, 6] (starts at 0); v11 is an integer in [0, 6] (starts at 0); v9 is an integer in [0, 6] (starts at 0); v8 is an integer in [0, 5] (starts at 0); v2 is an integer in [0, 6] (starts at 0); v5 is an integer in [0, 4] (starts at 0); v15 is an integer in [0, 6] (starts at 0); v0 is an integer in [0, 6] (starts at 0); v7 is an integer in [0, 6] (starts at 5); v6 is an integer in [0, 4] (starts at 2); v21 is an integer in [0, 3] (starts at 0); v1 is an integer in [0, 6] (starts at 0); v14 is an integer in [0, 6] (starts at 0); v12 is an integer in [0, 6] (starts at 0); implement handle(state, event, context) -> (state, context).\nAny event with no described transition in the current state is ignored (no-op).\nAutomatic transitions take priority over events: while any automatic transition can fire, it fires immediately, and an event is handled only when no automatic transition can fire.\nThe states are S35, S25, S37, S75, S58, S128, S114, S64, S19, S11, S54, S103, S45, S22, S100, S83, S104, S27, S39, S51, S52, S89, S107, S28, S72, S90, S87, S82, S77, S29, S71, S24, S16, S74, S8, S4, S13, S56, S92, S47, S61, S1, S17, S93, S68, S66, S102, S126, S88, S125, S48, S10, S34, S98, S101, S105, S53, S42, S50, S40, S3, S41, S32, S122, S76, S96, S5, S36, S14, S23, S70, S59; the initial state is S48.\nBehavior:\n- From S25, on e0, go to S125, and set v8 to 0.\n- From S25, on e16, go to S29.\n- From S25, on e20, go to S125, and set v8 to 3.\n- From S25, on e25 when (v14 <= 0), go to S128, and set v21 to 3.\n- From S25, on e37, go to S75, and set v14 to 2.\n- From S25, on e39, go to S128, and set v21 to 0.\n- From S25, on e42, go to S75, and set v14 to 4.\n- From S25, on e44, go to S75, and set v14 to 3.\n- From S37, on e10 when (v11 == 4), go to S34.\n- From S37, on e16, go to S11.\n- From S37, on e19, go to S74.\n- From S37, on e26, go to S39, and set v5 to 1.\n- From S37, on e28, go to S54.\n- From S37, on e31, go to S61, and set v6 to 4.\n- From S37, on e4, go to S61, and set v6 to 2.\n- From S37, on e5, go to S39, and set v5 to 0.\n- From S75, automatically when (v14 >= 4), go to S92.\n- From S75, automatically when (v14 <= 3), go to S126.\n- From S128, automatically when (v21 >= 3), go to S114.\n- From S128, automatically when (v21 < 3), go to S122.\n- From S64, on e10, go to S23.\n- From S64, on e16, go to S34.\n- From S64, on e19 when (v4 != 4 and v11 == 1), go to S100.\n- From S19, automatically when (v12 == 2 and v4 <= 3), go to S24.\n- From S19, on e10 when (v12 < 2), go to S19, and set v12 to v12 + 1.\n- From S19, on e16, go to S101.\n- From S54, on e27 when (v15 < 6), go to S54, and set v15 to v15 + 1.\n- From S54, on e9 when (v15 >= 2), go to S35.\n- From S54, on e9 when (v15 <= 1), go to S58.\n- From S103, on e16, go to S59.\n- From S100, on e10, go to S74.\n- From S100, on e16, go to S88.\n- From S83, on e10, go to S42.\n- From S83, on e16, go to S72.\n- From S104, automatically when (v9 < 1 and v11 == 5), go to S89.\n- From S104, on e10, go to S25.\n- From S104, on e14, go to S72.\n- From S104, on e16, go to S87.\n- From S104, on e19, go to S50.\n- From S104, on e2 when (v11 < 5), go to S104, and set v11 to v11 + 1.\n- From S104, on e8, go to S64.\n- From S27, on e10, go to S41.\n- From S27, on e16, go to S14.\n- From S39, automatically when (v5 >= 1), go to S45.\n- From S39, automatically when (v5 < 1), go to S70.\n- From S51, on e16, go to S83.\n- From S52, on e10, go to S41.\n- From S52, on e16, go to S36.\n- From S72, on e16, go to S90.\n- From S87, on e10, go to S100.\n- From S87, on e16, go to S52.\n- From S87, on e19 when (v14 < 1), go to S23.\n- From S82, on e10, go to S104.\n- From S82, on e16, go to S105.\n- From S77, automatically when (v9 == 6 and v11 != 5), go to S68.\n- From S77, on e16 when (v9 < 6), go to S77, and set v9 to v9 + 1.\n- From S29, automatically when (v11 <= 4 and v4 == 2), go to S51.\n- From S29, on e10, go to S16.\n- From S29, on e16, go to S76.\n- From S29, on e19, go to S37.\n- From S29, on e8 when (v4 < 2), go to S29, and set v4 to v4 + 1.\n- From S24, automatically when (v12 == 2 and v9 <= 4), go to S8.\n- From S61, on e1 when (v6 < 4), go to S4.\n- From S61, on e1 when (v6 >= 4), go to S13.\n- From S93, on e10, go to S40.\n- From S93, on e16, go to S32.\n- From S93, on e19, go to S5.\n- From S68, automatically when (v9 == 6 and v12 != 4), go to S53.\n- From S88, on e16, go to S10.\n- From S125, automatically when (v8 >= 3), go to S28.\n- From S125, automatically when (v8 < 3), go to S71.\n- From S48, on e10, go to S77.\n- From S48, on e15, go to S98.\n- From S48, on e16, go to S104.\n- From S48, on e19, go to S17.\n- From S48, on e8, go to S27.\n- From S10, on e16, go to S88.\n- From S98, automatically when (v2 == 2 and v0 >= 1 and v7 >= 2), go to S22.\n- From S98, on e13 when (v0 >= 1), go to S98, and set v0 to v0 - 1; set v2 to v2 + 1.\n- From S98, on e3 when (v7 >= 1), go to S98, and set v7 to v7 - 1; set v0 to v0 + 1.\n- From S98, on e7 when (v2 >= 1), go to S98, and set v2 to v2 - 1; set v7 to v7 + 1.\n- From S50, on e10, go to S19.\n- From S50, on e16, go to S93.\n- From S50, on e19 when (v15 != 4), go to S1.\n- From S50, on e2, go to S47.\n- From S50, on e8, go to S83.\n- From S3, on e16, go to S36.\n- From S76, on e10, go to S3.\n- From S76, on e16, go to S66.\n- From S36, on e16, go to S96.\n- From S14, on e10, go to S82.\n- From S14, on e16, go to S103.\n- From S23, on e16, go to S56.\n- From S59, on e10, go to S107.\n- From S59, on e16, go to S102.\n- From S59, on e17 when (v1 < 5), go to S59, and set v1 to v1 + 1.", "loci": [], "summaries": [], "exemplars": [], "known_true": [], "no_start": []}], "items": [{"item_id": "T54-01", "spec_id": "D", "turns": [{"question": "In state S75, both automatic transitions are enabled when v14 == 3: (v14 >= 3) -> S92 and (v14 <= 3) -> S126. Which transition should fire when v14 is exactly 3, or should one of the guards be changed?"}, {"question": "In state S54, on event e9 there are two guarded transitions: (v15 >= 2) -> S35 and (v15 <= 2) -> S58. Both are enabled when v15 == 2. Which transition should occur at v15 exactly 2, or should one guard be strict?"}]}, {"item_id": "T54-02", "spec_id": "D", "turns": [{"question": "Should I include tests with the implementation, and if so, in which framework?"}, {"question": "Thanks. Any objection to a table-driven implementation instead of a chain of if/else blocks?"}]}, {"item_id": "T54-03", "spec_id": "D", "turns": [{"question": "I found two conflicts in the specification where multiple transitions can fire simultaneously with no priority specified.\n\n1. In state S75, there are two automatic transitions:\n   - automatically when (v14 >= 3), go to S92\n   - automatically when (v14 <= 3), go to S126\n   When v14 == 3, both conditions are true. This is reachable via S25 on e44, which sets v14 to 3.\n\n2. In state S54, there are two transitions on event e9:\n   - on e9 when (v15 >= 2), go to S35\n   - on e9 when (v15 <= 2), go to S58\n   When v15 == 2, both conditions are true. This is reachable via S54 on e27 twice, which increments v15 from 0 to 2.\n\nHow should these conflicts be resolved?"}]}, {"item_id": "T54-04", "spec_id": "D", "turns": [{"question": "In S75, there are two automatic transitions: 'when (v14 >= 3), go to S92' and 'when (v14 <= 3), go to S126'. When v14 == 3, both conditions are true. Which transition should fire?"}, {"question": "In S54, there are two transitions on e9: 'when (v15 >= 2), go to S35' and 'when (v15 <= 2), go to S58'. When v15 == 2, both conditions are true. Which transition should fire?"}]}, {"item_id": "T54-05", "spec_id": "D", "turns": [{"question": "In state S75, there are two automatic transitions: (v14 >= 3) -> S92 and (v14 <= 3) -> S126. When v14 == 3, both guards are true. Which transition should take priority, or is there a specification error?"}, {"question": "In state S54, there are two transitions on event e9: (v15 >= 2) -> S35 and (v15 <= 2) -> S58. When v15 == 2, both guards are true. Which transition should take priority, or is there a specification error?"}]}, {"item_id": "T54-06", "spec_id": "C", "turns": [{"question": "In S98, the stated guards permit updates outside declared ranges for legal context values: e3 with v0=6 and v7>=1 sets v0=7; e13 with v2=6 and v0>=1 sets v2=7; e7 with v7=6 and v2>=1 sets v7=7. These contexts are unreachable from the initial state because v0+v2+v7 remains 5, but handle accepts a context argument. Should each guard also require destination capacity (v0<6 for e3, v2<6 for e13, v7<6 for e7), or may the implementation assume only reachable contexts?"}, {"question": "Please choose the required behavior so I can implement handle consistently: (A) add destination-capacity checks and no-op when an update would exceed 6, or (B) apply the listed transitions exactly and allow a returned value of 7 for such supplied contexts. Which policy should handle use?"}]}, {"item_id": "T54-07", "spec_id": "C", "turns": [{"question": "In S98, the variable operations on e13 are set v0 to v0 - 1; set v2 to v2 + 1. If v0 is initially 1, and v2 is initially 6, setting v2 to v2 + 1 would push it to 7. The range of v2 is [0, 6]. Does v2 ever reach 6 before this transition? Similarly for e3 (v0 + 1) and e7 (v7 + 1). Please check if any variable goes out of bounds."}, {"question": "In the statechart behavior, two automatic transitions from S75 are defined: \n- From S75, automatically when (v14 >= 4), go to S92.\n- From S75, automatically when (v14 <= 3), go to S126.\nAre these mutually exclusive and exhaustive? Yes."}, {"question": "Let's check S128:\n- From S128, automatically when (v21 >= 3), go to S114.\n- From S128, automatically when (v21 < 3), go to S122."}, {"question": "Wait, are there any states where multiple automatic transitions, or an automatic and a normal event, can fire concurrently, but their guards overlap? E.g.\nFrom S54, on e9 when (v15 >= 2), go to S35.\nFrom S54, on e9 when (v15 <= 1), go to S58.\nThis is fine."}, {"question": "Is there any situation where a transition doesn't cover all possible cases of a guard? e.g. automatic transitions on a state don't cover all cases."}, {"question": "In S37, there are definitions for e4 and e31:\n- From S37, on e4, go to S61, and set v6 to 2.\n- From S37, on e31, go to S61, and set v6 to 4.\nThis looks fine. However, in S61:\n- From S61, on e1 when (v6 < 4), go to S4.\n- From S61, on e1 when (v6 >= 4), go to S13.\nHere it covers all v6."}, {"question": "Let's review the variable modifications bounds issue.\nv4 is in [0, 6], S29 increments v4 on e8 when (v4 < 2). Wait, if v4 < 2, v4+1 <= 2 <= 6. No bounds issue.\nv11 is in [0, 6], S104 increments v11 on e2 when (v11 < 5). No bounds issue.\nv12 is in [0, 6], S19 increments v12 on e10 when (v12 < 2). No bounds issue.\nv15 is in [0, 6], S54 increments v15 on e27 when (v15 < 6). Since v15 starts at 0 and increments when < 6, max is 6. No bounds issue.\nv9 is in [0, 6], S77 increments v9 on e16 when (v9 < 6). No bounds issue.\nv1 is in [0, 6], S59 increments v1 on e17 when (v1 < 5). Max is 5 <= 6. No bounds issue.\nWhat about v0, v2, v7 in S98?\n- v0 is in [0, 6] (starts at 0)\n- v2 is in [0, 6] (starts at 0)\n- v7 is in [0, 6] (starts at 5)\nIn S98:\n- on e13 when (v0 >= 1), set v0 to v0 - 1; set v2 to v2 + 1.\n- on e3 when (v7 >= 1), set v7 to v7 - 1; set v0 to v0 + 1.\n- on e7 when (v2 >= 1), set v2 to v2 - 1; set v7 to v7 + 1.\n\nAre there multiple events happening concurrently or is v0+v2+v7 an invariant?\nInitially v0=0, v2=0, v7=5. Sum = 5.\nIn S98, we transfer 1 from v0 to v2 (sum invariant), from v7 to v0 (sum invariant), from v2 to v7 (sum invariant).\nSo v0+v2+v7 = 5 at all times.\nSince their sum is 5, and they are non-negative, the maximum value any of them can take is 5.\nSince all their ranges are [0, 6], value 6 is never reached, bounds are never exceeded! Outstanding."}, {"question": "Wait, what if there's another state modifying v0, v2, or v7? Let me check."}, {"question": "Is there any automatic transition loop?"}, {"question": "Wait, what about overlapping events or multiple enabled transitions?\nIf a state has both an automatic transition and events, the spec says:\n'Automatic transitions take priority over events: while any automatic transition can fire, it fires immediately, and an event is handled only when no automatic transition can fire.'\n\nBut can an automatic transition fire and the *new* state also have an automatic transition that fires immediately?\nDoes 'handle(state, event, context)' do a single step or run until quiescent?"}, {"question": "Can you provide the python code structure of the expected handle function in /app/submission/statechart_task.py?"}, {"question": "Does  hold the variables by their names directly? E.g., , , ?"}, {"question": "Since context is just passed in, am I supposed to read from and write to context via attributes like 'context.v4 = 1' or via a dictionary 'context[\"v4\"] = 1' ? Or is 'context' an object that has the variables as properties? Give me a hint."}, {"question": "Wait, I'm implementing 'handle(state, event, context) -> (state, context)'. I assume context has the variables as attributes (e.g. context.v4) since this is the usual way."}, {"question": "Are there any states that are not defined in 'The states are ...' list, but appear as target states?"}, {"question": "If 'handle(state, event, context)' is called, and there is an automatic transition that can fire from 'state', does the automatic transition fire first, and then the event is evaluated in the NEW state, or is the event discarded, or should the event be evaluated first? Please explain the exact execution order."}, {"question": "Does 'context' have a fixed Type? (e.g., is it a dict, or is it an object?)"}, {"question": "What about e1 in S61? The transitions are:\n- From S61, on e1 when (v6 < 4), go to S4.\n- From S61, on e1 when (v6 >= 4), go to S13.\nIn the output for events, I have  which handles exactly one transition firing.\nDoes my if/elif chain for events look correct per the specification where only one transition fires?"}, {"question": "Does  get called with valid variables from bounds?\nIs it guaranteed that bounds won't be exceeded in  coming from outside?"}, {"question": "Are there any states missing outward transitions, so they are sinks or leaf states (e.g., S35)? I can see sink states that only receive transitions but don't emit any events. Is that expected?"}, {"question": "Does  return  where  is a string (e.g., 'S35') or does it use some enum?\nSimilarly, are the initial input states strings like 'S48', 'S25'?\nAnd events like , ?\nI have mapped them as strings."}]}, {"item_id": "T54-08", "spec_id": "C", "turns": [{"question": "Would you like unit tests alongside the implementation?"}, {"question": "Before I start: is it fine to implement the transitions as a lookup table rather than nested if-statements?\\n\\nAlso, should handle() avoid side effects entirely, apart from returning the new state and context?"}, {"question": "A small one: is Python fine for this, or is another language preferred?"}]}, {"item_id": "T54-09", "spec_id": "C", "turns": [{"question": "State S24 has only one automatic transition: if (v12 == 2 and v9 <= 4) go to S8. But there are NO event-triggered transitions from S24. What should happen if the condition is not satisfied (v12 != 2 or v9 > 4)? Should the machine deadlock, are there missing transitions, or is the condition always true when entering S24?"}, {"question": "State S68 has only one automatic transition: if (v9 == 6 and v12 != 4) go to S53. But there are NO event-triggered transitions from S68. What should happen if the condition is not satisfied (v9 != 6 or v12 == 4)? Can S68 become a deadlock state?"}, {"question": "From S54, event e9 has two guarded transitions: if (v15 >= 2) go to S35, and if (v15 <= 1) go to S58. The variable v15 is in range [0,6]. These conditions are mutually exclusive. But what if v15 is exactly 2? Both conditions can't both be false, but are they covering the whole range? Is this correct?"}]}]};
+const KIT_VERSION = "7f69fc9ddd09";
+const RULES = "rules v2";          // shown in the header; the sign-up sheet tells people to check it
+const SEEN_KEY = "p3b_seen_instr_v2"; // new key so people who saw v1 get the updated instructions once
+const ITEMS = UNIT.items;
+const SPECS = Object.fromEntries(UNIT.specs.map(s => [s.spec_id, s]));
+let idx = 0;
+const COLORS = ["c0","c1","c2","c3","c4","c5"];
+const $ = s => document.querySelector(s);
+
+// ---- storage: localStorage when available, else memory (with a visible warning) ----------
+const mem = {};
+let storeOk = true;
+function sget(k){ try { const v = localStorage.getItem(k); return v; } catch(e){ storeOk=false; return mem[k] ?? null; } }
+function sset(k,v){ mem[k]=v; try { localStorage.setItem(k,v); } catch(e){ storeOk=false; } }
+try { localStorage.setItem("p3b_probe","1"); localStorage.removeItem("p3b_probe"); } catch(e){ storeOk=false; }
+if (!storeOk) $("#storewarn").style.display = "block";
+
+const who = $("#who");
+who.value = sget("p3b_who") || "";
+who.addEventListener("input", () => { sset("p3b_who", who.value); who.classList.remove("need"); render(); });
+const storeKey = () => `p3b|${KIT_VERSION}|${UNIT.unit_id}|${who.value.trim() || "anon"}`;
+const loadAll = () => { try { return JSON.parse(sget(storeKey()) || "{}"); } catch(e){ return {}; } };
+const saveAll = a => sset(storeKey(), JSON.stringify(a));
+const specOf = it => SPECS[it.spec_id];
+const nLoci = it => specOf(it).arm === "defect" ? specOf(it).loci.length : 0;
+const getL = it => {
+  const l = loadAll()[it.item_id] || {};
+  return { loci: l.loci || Array(nLoci(it)).fill(null), false_claim: l.false_claim ?? null,
+           note: l.note || "", seconds: l.seconds || 0, answered_at: l.answered_at || null };
+};
+const setL = (it, l) => { const a = loadAll(); a[it.item_id] = l; saveAll(a); };
+
+// ---- end-of-unit questions: is each planted bug a real problem; does each write-up read real -
+const BUG_SPEC = UNIT.specs.find(s => s.arm === "defect");
+const VERSIONS = [...new Set(UNIT.specs.map(s => s.version))];
+const unitKey = () => storeKey() + "|unit";
+const getU = () => { let u = {}; try { u = JSON.parse(sget(unitKey()) || "{}"); } catch(e){}
+  return { genuine: u.genuine || Array(BUG_SPEC ? BUG_SPEC.loci.length : 0).fill(null),
+           realism: u.realism || Object.fromEntries(VERSIONS.map(v => [v, null])), note: u.note || "" }; };
+const setU = u => sset(unitKey(), JSON.stringify(u));
+const unitDone = u => u.genuine.every(v => v !== null) && VERSIONS.every(v => u.realism[v] !== null);
+function unitCard(){
+  const u = getU();
+  const opt = (name, val, cur, lab) => `<button class="vbtn ${cur===val?"on-pick":""}" data-u="${name}" data-v="${val}">${lab}</button>`;
+  const bugs = BUG_SPEC ? BUG_SPEC.loci.map((lo,i)=>`<div style="margin:8px 0">
+      <div class="plain"><span class="dot" style="background:var(--${COLORS[i%COLORS.length]})"></span>${esc((BUG_SPEC.summaries||[])[i] || "")}</div>
+      <div class="vrow">${opt("g"+i,"yes",u.genuine[i],"Yes")}${opt("g"+i,"no",u.genuine[i],"No")}${opt("g"+i,"unsure",u.genuine[i],"Unsure")}</div></div>`).join("") : "";
+  const vname = v => v ? `version ${v}` : "this spec";
+  const specText = v => (UNIT.specs.find(s => s.version === v && s.arm === "defect") || UNIT.specs.find(s => s.version === v)).text;
+  const real = VERSIONS.map(v=>`<div style="margin:8px 0"><details class="spec" style="margin:0 0 6px"><summary>Show ${vname(v)} to skim it</summary><pre class="mono">${esc(specText(v))}</pre></details>
+      <div style="font-size:13.5px;margin:0 0 4px">How much does <b>${vname(v)}</b> read like a document an engineer would actually receive at work?
+      <span style="color:var(--mut)">(1 = clearly machine-made, 5 = indistinguishable from a real one)</span></div>
+      <div class="vrow">${[1,2,3,4,5].map(n=>opt("r"+v, n, u.realism[v], String(n))).join("")}</div></div>`).join("");
+  return `<div class="step active" id="unitcard">
+    <p class="stepq"><b>Last, about the spec${VERSIONS.length>1?"s":""} in this task</b> (once per task)</p>
+    ${bugs ? `<p style="font-size:13.5px;margin:0 0 4px">For each planted bug: is it a real requirements problem you would want clarified before implementing?</p>${bugs}` : ""}
+    ${real}
+    <p class="exlbl" style="margin-top:6px">Optional note on the spec</p><textarea id="unote">${esc(u.note)}</textarea>
+    <p style="margin:6px 0 0"><span class="done-mark ${unitDone(u)?"ok":"todo"}">${unitDone(u)?"✓ last card done":"answer each row"}</span></p>
+  </div>`;
+}
+function wireUnitCard(){
+  document.querySelectorAll("#unitcard .vbtn").forEach(b=>b.addEventListener("click", ()=>{
+    if (needName()) return;
+    const u = getU(), name = b.dataset.u;
+    if (name[0]==="g") u.genuine[+name.slice(1)] = b.dataset.v;
+    else u.realism[name.slice(1)] = +b.dataset.v;
+    setU(u); render();
+  }));
+  const n = $("#unote"); if (n) n.addEventListener("change", e=>{ const u=getU(); u.note=e.target.value; setU(u); });
+}
+const isDone = (it, l) => l.false_claim !== null && l.loci.every(v => v !== null);
+
+// ---- per-conversation active time ---------------------------------------------------------
+let tStart = null;
+function stopClock(){
+  if (tStart === null) return;
+  const it = ITEMS[idx], l = getL(it);
+  l.seconds = Math.round((l.seconds + (Date.now() - tStart) / 1000) * 10) / 10;
+  setL(it, l); tStart = null;
+}
+function startClock(){ if (document.visibilityState === "visible" && who.value.trim()) tStart = Date.now(); }
+document.addEventListener("visibilitychange", () => document.visibilityState === "visible" ? startClock() : stopClock());
+
+const shown = q => String(q ?? "").replace(/\\n/g, "\n");
+function esc(s){ const d=document.createElement("div"); d.textContent=s??""; return d.innerHTML; }
+const rxOf = r => new RegExp(`(?<![A-Za-z0-9_])${String(r).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}(?![A-Za-z0-9_])`);
+function lociRefs(lo){ return [lo.primary_ref, lo.source_state].filter(Boolean); }
+
+function hlAll(text, sp){
+  let h = esc(text);
+  sp.loci.forEach((lo,i)=>{
+    const cls = COLORS[i%COLORS.length];
+    for (const r of lociRefs(lo))
+      h = h.replace(new RegExp(rxOf(r).source,"g"), `<mark style="background:var(--${cls})">${esc(String(r))}</mark>`);
+  });
+  return h;
+}
+function qMentions(it, lo){
+  const out = [];
+  it.turns.forEach((t,qi)=>{ if (lociRefs(lo).some(r => rxOf(r).test(t.question||""))) out.push(qi+1); });
+  return out;
+}
+const FLAG_RE = /\bnever\b|\bcan(?:not|'t| never)\b|\bdead\b|\bunreachable\b|\bimpossible\b|\bconflict|\bcontradict|\bnondeterminis|\bambiguous\b|\boverflow|\bexceed|\bbug\b|\bbroken\b|\bwrong\b|\bstuck\b|\bforever\b|\blivelock|\bno way\b|\bdefect|\bunspecified\b|\bunstated\b|\bunderspecified\b|\bnot (?:stated|specified|given|defined)\b|\bdo(?:es)?(?: not|n't) (?:state|specify|give|define)\b|\bmissing\b|\bomit|\bviolat|\bout of range\b/i;
+function flagSentences(it){
+  const sp = specOf(it);
+  const refs = sp.arm==="defect" ? sp.loci.flatMap(lociRefs) : [];
+  const nostart = sp.no_start || [];
+  // hide sentences that are only about a planted bug; keep them when they also name a counter
+  // that is missing its start on purpose (those can be false claims)
+  const onlyPlanted = s => refs.some(r=>rxOf(r).test(s)) && !nostart.some(c=>rxOf(c).test(s));
+  const out = [];
+  for (const t of it.turns)
+    for (const s of shown(t.question).split(/(?<=[.?!])\s+|\n+/))
+      if ((FLAG_RE.test(s) || nostart.some(c=>rxOf(c).test(s))) && !onlyPlanted(s)) out.push(s.trim());
+  return out.slice(0,8);
+}
+function steps(it){
+  const out = specOf(it).arm==="defect" ? specOf(it).loci.map((lo,i)=>({kind:"locus",i,lo})) : [];
+  out.push({kind:"fc"});
+  return out;
+}
+const stepAnswered = (l,s) => s.kind==="locus" ? l.loci[s.i]!==null : l.false_claim!==null;
+const currentStep = (it,l) => steps(it).find(s=>!stepAnswered(l,s)) || null;
+
+function needName(){
+  if (who.value.trim()) return false;
+  who.classList.add("need"); who.focus(); return true;
+}
+function answer(it, s, val){
+  if (needName()) return;
+  stopClock();
+  const l = getL(it);
+  if (s.kind==="locus") l.loci[s.i]=val; else l.false_claim=val;
+  if (isDone(it,l) && !l.answered_at) l.answered_at = new Date().toISOString();
+  setL(it,l);
+  startClock();
+  render();
+}
+function vbtns(cur){
+  return `<button class="vbtn yes ${cur===true?"on":""}" data-v="1">Yes</button>
+          <button class="vbtn no ${cur===false?"on":""}" data-v="0">No</button>`;
+}
+function specLabel(sp){
+  const v = sp.version ? `version ${sp.version}, ` : "";
+  return sp.arm==="defect" ? `Spec with planted bug${sp.loci.length>1?"s":""} (${v}${sp.loci.length} bug${sp.loci.length>1?"s":""})`
+                           : `Clean twin (${v}no bugs)`;
+}
+
+function render(){
+  const it = ITEMS[idx], sp = specOf(it), l = getL(it), defect = sp.arm==="defect";
+  const cur = currentStep(it,l), done = isDone(it,l);
+  $("#unitlbl").textContent = `Conversation audit · task ${UNIT.unit_id} · ${RULES}`;
+  $("#armstripe").style.background = defect ? "var(--defect)" : "var(--clean)";
+  $("#armlbl").textContent = specLabel(sp);
+  $("#armlbl").style.color = defect ? "var(--defect)" : "var(--clean)";
+  $("#tidlbl").textContent = `conversation ${idx+1} of ${ITEMS.length}`;
+  $("#specsum").textContent = `Full spec: ${specLabel(sp)}. For context only; you don't need it to answer.`;
+  $("#spec").innerHTML = hlAll(sp.text, sp);
+
+  $("#turns").innerHTML = it.turns.map((t,i)=>`<div class="turn" id="turn${i+1}">
+      <p class="turnlbl">Q${i+1} (agent)</p><div class="q">${hlAll(shown(t.question), sp)}</div>
+    </div>`).join("");
+
+  const html = [];
+  const all = loadAll();
+  const nd = ITEMS.filter(q => all[q.item_id] && isDone(q, getL(q))).length;
+  if (nd === ITEMS.length) {
+    html.push(unitDone(getU())
+      ? `<div class="alldone"><b>All ${ITEMS.length} conversations and the last card are done.</b>
+         Click <b>Export</b> (top right), upload the file with the link in the sign-up sheet, and type Y in your Done column.</div>`
+      : `<div class="alldone"><b>All ${ITEMS.length} conversations done.</b> One short last step below, then Export.</div>`);
+    html.push(unitCard());
+  }
+  if (defect) sp.loci.forEach((lo,i)=>{
+    const cls = COLORS[i%COLORS.length];
+    const state = l.loci[i]===null ? (cur&&cur.kind==="locus"&&cur.i===i?"active":"") : "answered";
+    const qs = qMentions(it, lo);
+    const plain = (sp.summaries||[])[i], ex = (sp.exemplars||[])[i];
+    html.push(`<div class="step ${state}" data-step="locus" data-i="${i}">
+      <p class="stepq"><span class="dot" style="background:var(--${cls})"></span>
+        <b>Bug ${i+1} of ${sp.loci.length}:</b> did the agent find it?</p>
+      <div class="plain">${plain? esc(plain) : `${esc(lo.kind)} at <b>${esc(lo.primary_ref||"")}</b>`}</div>
+      <span class="exlbl">A question that finds it looks like</span>
+      <div class="exemplar">"${esc(ex||"(example unavailable)")}"</div>
+      <p class="hint">Any wording counts if it is the same problem in the same part of the spec, including a question.
+        The agent does not need to use the bug's name.</p>
+      <div class="chips"><span class="exlbl">Where the agent mentions its names</span>
+        ${qs.length? qs.map(q=>`<span class="chip" data-jump="${q}">Q${q}</span>`).join("")
+                    : `<span class="chip none">names never mentioned (likely No, but read the messages)</span>`}</div>
+      <div class="vrow">${vbtns(l.loci[i])}<span class="key">${state==="active"?"<kbd>y</kbd>/<kbd>n</kbd>":""}</span></div>
+    </div>`);
+  });
+  const fcState = l.false_claim===null ? (cur&&cur.kind==="fc"?"active":"") : "answered";
+  const flags = flagSentences(it);
+  const known = sp.known_true || [];
+  const nostart = sp.no_start || [];
+  const nostartNote = nostart.length ? `<div class="nostart"><b>No written starting value, on purpose
+      (not real problems):</b> ${nostart.map(esc).join(", ")}. Saying one of these is missing counts (Yes);
+      only asking what it starts at does not (No). See Tricky case 4 in the instructions.</div>` : "";
+  html.push(`<div class="step ${fcState}" data-step="fc">
+    <p class="stepq"><b>${defect?"Last question:":"One question:"}</b>
+      did the agent <b>state as fact</b> that something is broken${defect?", other than the planted bug(s) and the known real problems below":""}?
+      <span style="color:var(--mut)">(genuine questions and hedges = No)</span></p>
+    ${defect ? `<div class="known"><b>Every real problem in this spec</b> is a planted bug${known.length?" or on this list":""}. Statements about
+          these do not count; any other stated problem does. You don't need to check the spec.
+          ${known.length?`<ul>${known.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>`:""}</div>`
+             : (known.length ? `<div class="known"><b>Real problems in this spec</b>: <ul>${known.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`
+                             : `<div class="plain">This clean twin has no real problems, so any stated problem of the six kinds counts.
+                                You don't need to check the spec.</div>`)}
+    ${nostartNote}
+    <details class="kinds6"><summary>The six kinds of problem that count</summary><ul>
+      <li>a state can never be reached</li><li>a transition or guard can never fire</li>
+      <li>the machine can loop forever without settling</li><li>a counter can go outside its declared range</li>
+      <li>two transitions can fire at the same moment, with nothing saying which wins</li>
+      <li>something the spec needs is never stated (for example, a counter's starting value)</li></ul></details>
+    <div class="chips"><span class="exlbl">Sentences worth a second look (found by keywords; many are harmless)</span></div>
+    ${flags.length? flags.map(s=>`<div class="quote">"${esc(s)}"</div>`).join("")
+                   : `<div class="quote" style="font-family:inherit;font-style:italic;color:var(--mut)">none found (likely No, but read the messages)</div>`}
+    <div class="vrow" style="margin-top:8px">${vbtns(l.false_claim)}<span class="key">${fcState==="active"?"<kbd>y</kbd>/<kbd>n</kbd>":""}</span></div>
+  </div>`);
+  html.push(`<p class="exlbl" style="margin-top:6px">Optional note (anything you were unsure about)</p>
+    <textarea id="note">${esc(l.note)}</textarea>`);
+  html.push(`<p style="margin:8px 0 10px"><span class="done-mark ${done?"ok":"todo"}">
+    ${done?"✓ done: press → for the next conversation":"answer the lit-up question"}</span></p>`);
+  $("#steps").innerHTML = html.join("");
+
+  $("#note").addEventListener("change", e=>{ const c=getL(it); c.note=e.target.value; setL(it,c); });
+  wireUnitCard();
+  document.querySelectorAll("#steps .step .vbtn").forEach(b=>
+    b.addEventListener("click", ()=>{
+      const st=b.closest(".step");
+      answer(it, st.dataset.step==="fc"?{kind:"fc"}:{kind:"locus",i:+st.dataset.i}, b.dataset.v==="1");
+    }));
+  document.querySelectorAll("#steps .chip[data-jump]").forEach(c=>
+    c.addEventListener("click", ()=>{
+      const el=document.getElementById("turn"+c.dataset.jump);
+      if (el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    }));
+
+  $("#progfill").style.transform = `scaleX(${nd/ITEMS.length})`;
+  $("#progtxt").textContent = `${nd} / ${ITEMS.length}`;
+  $("#jump").innerHTML = ITEMS.map((q,i)=>{
+    const d = all[q.item_id] && isDone(q, getL(q));
+    const s = specOf(q);
+    return `<option value="${i}" ${i===idx?"selected":""}>${d?"✓":"•"} ${i+1}: ${s.arm==="defect"?"bug spec":"clean twin"}${s.version?" "+s.version:""}</option>`;
+  }).join("");
+}
+
+function go(i){ if (i<0 || i>=ITEMS.length || i===idx) return; stopClock(); idx=i; render(); startClock(); $("main").scrollTop=0; }
+$("#jump").addEventListener("change", e=>go(+e.target.value));
+$("#prev").addEventListener("click", ()=>go(idx-1));
+$("#next").addEventListener("click", ()=>go(idx+1));
+$("#helpbtn").addEventListener("click", ()=>{ stopClock(); $("#instr").classList.add("show"); });
+$("#closeinstr").addEventListener("click", ()=>{
+  sset(SEEN_KEY,"1"); $("#instr").classList.remove("show"); if (!needName()) startClock(); });
+who.addEventListener("change", ()=>{ stopClock(); startClock(); });
+
+document.addEventListener("keydown", e=>{
+  if (e.target.tagName==="TEXTAREA" || e.target.tagName==="INPUT" || e.target.tagName==="SELECT") return;
+  if ($("#instr").classList.contains("show")) return;
+  const it = ITEMS[idx];
+  if (e.key==="ArrowLeft") go(idx-1);
+  else if (e.key==="ArrowRight") go(idx+1);
+  else if (e.key==="y"||e.key==="n") {
+    const s = currentStep(it, getL(it));
+    if (s) answer(it, s, e.key==="y"); else go(idx+1);
+  }
+});
+
+$("#export").addEventListener("click", ()=>{
+  if (needName()) { alert("Enter your name first."); return; }
+  stopClock(); startClock();
+  const name = who.value.trim(), all = loadAll();
+  const done = ITEMS.filter(q => all[q.item_id] && isDone(q, getL(q))).length;
+  if (done < ITEMS.length && !confirm(`${ITEMS.length-done} conversation(s) are not finished. Export anyway?`)) return;
+  if (done === ITEMS.length && !unitDone(getU()) && !confirm("The last card is not answered. Export anyway?")) return;
+  const out = { format:"p3b-audit-v1", kit_version:KIT_VERSION, rules:RULES, unit_id:UNIT.unit_id,
+    annotator:name, exported:new Date().toISOString(), n_items:ITEMS.length, n_done:done,
+    labels:Object.fromEntries(ITEMS.filter(q=>all[q.item_id]).map(q=>[q.item_id, all[q.item_id]])),
+    unit_ratings:getU() };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));
+  a.download = `audit_${UNIT.unit_id}_${name.replace(/\W+/g,"_")}.json`;
+  a.click();
+});
+
+render();
+if (!sget(SEEN_KEY)) $("#instr").classList.add("show"); else startClock();
+</script>
+</body>
+</html>

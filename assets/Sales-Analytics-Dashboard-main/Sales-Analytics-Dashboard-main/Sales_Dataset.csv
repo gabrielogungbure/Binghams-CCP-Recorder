@@ -1,0 +1,49 @@
+﻿Year,Month,Num Month,City,Region,Category,Sub_Category,Department,Customer_Type,Order_Priority,Sales,Sales Plan,Expenses,Expense Budget,Profit,Profit_Margin_%
+2020,JAN,1,Phoenix,West,Accessories,Bags,Corporate,Returning,Standard,7014,6500,3008,4058,4006,57.11
+2020,FEB,2,Los Angeles,West,Technology,Kitchen,Retail,Returning,Standard,7938,6830,4502,5652,3436,43.29
+2020,MAR,3,New York,Northeast,Technology,Chairs,Retail,Returning,Standard,7518,7160,7000,9256,-488,-6.49
+2020,APR,4,Los Angeles,West,Office Supplies,Bags,Corporate,Returning,Standard,5565,7490,4700,6354,561,10.08
+2020,MAY,5,Los Angeles,West,Office Supplies,Laptops,Corporate,Returning,Express,5531,7820,5200,7959,-978,-17.68
+2020,JUN,6,Miami,South,Accessories,Kitchen,Retail,New,Standard,6539,8150,5504,8000,1035,15.83
+2020,JUL,7,Houston,South,Furniture,Bags,Consumer,Returning,Standard,7037,8480,7504,9500,-467,-6.64
+2020,AUG,8,Miami,South,Accessories,Phones,Consumer,New,Standard,6843,8810,7005,8755,-162,-2.37
+2020,SEP,9,New York,Northeast,Office Supplies,Laptops,Enterprise,New,Standard,6521,9140,5200,11355,-2984,-45.76
+2020,OCT,10,Phoenix,West,Accessories,Bags,Corporate,Returning,Standard,7074,9470,6004,7754,1070,15.13
+2020,NOV,11,Los Angeles,West,Technology,Kitchen,Retail,Returning,Standard,8078,9800,5006,6556,3072,38.03
+2020,DEC,12,New York,Northeast,Technology,Chairs,Retail,Returning,Standard,9065,10130,4006,5356,5059,55.81
+2021,JAN,1,Los Angeles,West,Office Supplies,Bags,Corporate,Returning,Standard,8511,7000,4964,6114,3547,41.68
+2021,FEB,2,Los Angeles,West,Office Supplies,Laptops,Corporate,Returning,Express,8827,7330,6219,7469,2608,29.55
+2021,MAR,3,Miami,South,Accessories,Kitchen,Retail,New,Standard,8644,7660,7079,8429,1565,18.11
+2021,APR,4,Houston,South,Furniture,Bags,Consumer,Returning,Standard,7453,7990,7449,8899,4,0.05
+2021,MAY,5,Miami,South,Accessories,Phones,Consumer,New,Standard,6446,8320,6721,8271,-275,-4.27
+2021,JUN,6,New York,Northeast,Office Supplies,Laptops,Enterprise,New,Standard,6537,8650,4913,7500,1624,24.84
+2021,JUL,7,Phoenix,West,Accessories,Bags,Corporate,Returning,Standard,7911,8980,4537,7200,3374,42.65
+2021,AUG,8,Los Angeles,West,Technology,Kitchen,Retail,Returning,Standard,9560,9310,6152,8002,3408,35.65
+2021,SEP,9,New York,Northeast,Technology,Chairs,Retail,Returning,Standard,9926,9640,7997,9947,1929,19.43
+2021,OCT,10,Los Angeles,West,Office Supplies,Bags,Corporate,Returning,Standard,8827,9970,7544,9394,1283,14.53
+2021,NOV,11,Los Angeles,West,Office Supplies,Laptops,Corporate,Returning,Express,8369,10300,6599,8249,1770,21.15
+2021,DEC,12,Miami,South,Accessories,Kitchen,Retail,New,Standard,9027,10630,5570,7020,3457,38.3
+2022,JAN,1,Houston,South,Furniture,Bags,Consumer,Returning,Standard,12327,10500,8776,10026,3551,28.81
+2022,FEB,2,Miami,South,Accessories,Phones,Consumer,New,Standard,10843,10940,7568,8918,3275,30.2
+2022,MAR,3,New York,Northeast,Office Supplies,Laptops,Enterprise,New,Standard,9826,11380,7895,9345,1931,19.65
+2022,APR,4,Phoenix,West,Accessories,Bags,Corporate,Returning,Standard,9607,11820,8200,10959,198,2.06
+2022,MAY,5,Los Angeles,West,Technology,Kitchen,Retail,Returning,Standard,10248,12260,9500,11801,97,0.95
+2022,JUN,6,New York,Northeast,Technology,Chairs,Retail,Returning,Standard,11548,12700,10490,12240,1058,9.16
+2022,JUL,7,Los Angeles,West,Office Supplies,Bags,Corporate,Returning,Standard,13105,13140,10090,11940,3015,23.01
+2022,AUG,8,Los Angeles,West,Office Supplies,Laptops,Corporate,Returning,Express,14406,13580,9551,11501,4855,33.7
+2022,SEP,9,Miami,South,Accessories,Kitchen,Retail,New,Standard,15004,14020,8569,10619,6435,42.89
+2022,OCT,10,Houston,South,Furniture,Bags,Consumer,Returning,Standard,14827,14460,8095,10045,6732,45.4
+2022,NOV,11,Miami,South,Accessories,Phones,Consumer,New,Standard,13811,14900,8568,10318,5243,37.96
+2022,DEC,12,New York,Northeast,Office Supplies,Laptops,Enterprise,New,Standard,12327,15340,9476,11026,2851,23.13
+2023,JAN,1,Phoenix,West,Accessories,Bags,Corporate,Returning,Standard,8579,9500,4212,5262,4367,50.9
+2023,FEB,2,Los Angeles,West,Technology,Kitchen,Retail,Returning,Standard,7663,9830,5293,6443,2370,30.93
+2023,MAR,3,New York,Northeast,Technology,Chairs,Retail,Returning,Standard,7205,10160,4536,7800,2669,37.04
+2023,APR,4,Los Angeles,West,Office Supplies,Bags,Corporate,Returning,Standard,8121,10490,5605,7500,2516,30.98
+2023,MAY,5,Los Angeles,West,Office Supplies,Laptops,Corporate,Returning,Express,10411,10820,7665,9115,2746,26.38
+2023,JUN,6,Miami,South,Accessories,Kitchen,Retail,New,Standard,11419,11150,8742,10292,2677,23.44
+2023,JUL,7,Houston,South,Furniture,Bags,Consumer,Returning,Standard,11327,11480,8842,10492,2485,21.94
+2023,AUG,8,Miami,South,Accessories,Phones,Consumer,New,Standard,10869,11810,6550,12500,4319,39.74
+2023,SEP,9,New York,Northeast,Office Supplies,Laptops,Enterprise,New,Standard,11327,12140,8950,10800,2377,20.99
+2023,OCT,10,Phoenix,West,Accessories,Bags,Corporate,Returning,Standard,13159,12470,10486,12236,2673,20.31
+2023,NOV,11,Los Angeles,West,Technology,Kitchen,Retail,Returning,Standard,12976,12800,10506,12056,2470,19.04
+2023,DEC,12,New York,Northeast,Technology,Chairs,Retail,Returning,Standard,11327,13130,9377,10727,1950,17.22

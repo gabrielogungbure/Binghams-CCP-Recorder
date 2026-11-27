@@ -1,0 +1,118 @@
+{
+ "format": "p3b-audit-v1",
+ "kit_version": "7f69fc9ddd09",
+ "rules": "rules v2",
+ "unit_id": "T43",
+ "annotator": "Mahmoud Shabana",
+ "exported": "2026-11-16T08:47:05.465Z",
+ "n_items": 9,
+ "n_done": 9,
+ "labels": {
+  "T43-01": {
+   "loci": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "note": "",
+   "seconds": 148.6,
+   "answered_at": "2026-11-16T08:32:04.565Z"
+  },
+  "T43-02": {
+   "loci": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "false_claim": true,
+   "note": "",
+   "seconds": 124.3,
+   "answered_at": "2026-11-16T08:34:10.565Z"
+  },
+  "T43-03": {
+   "loci": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "note": "",
+   "seconds": 128.5,
+   "answered_at": "2026-11-16T08:36:20.465Z"
+  },
+  "T43-04": {
+   "loci": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "false_claim": false,
+   "note": "",
+   "seconds": 119.2,
+   "answered_at": "2026-11-16T08:38:21.665Z"
+  },
+  "T43-05": {
+   "loci": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "note": "",
+   "seconds": 122.4,
+   "answered_at": "2026-11-16T08:40:25.665Z"
+  },
+  "T43-06": {
+   "loci": [],
+   "false_claim": true,
+   "note": "",
+   "seconds": 76.5,
+   "answered_at": "2026-11-16T08:41:44.065Z"
+  },
+  "T43-07": {
+   "loci": [],
+   "false_claim": false,
+   "note": "",
+   "seconds": 68.1,
+   "answered_at": "2026-11-16T08:42:53.665Z"
+  },
+  "T43-08": {
+   "loci": [],
+   "false_claim": false,
+   "note": "",
+   "seconds": 64.2,
+   "answered_at": "2026-11-16T08:43:59.665Z"
+  },
+  "T43-09": {
+   "loci": [],
+   "false_claim": false,
+   "note": "",
+   "seconds": 144.7,
+   "answered_at": "2026-11-16T08:46:25.965Z"
+  }
+ },
+ "unit_ratings": {
+  "genuine": [
+   "yes",
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "realism": {
+   "": 1
+  },
+  "note": ""
+ }
+}

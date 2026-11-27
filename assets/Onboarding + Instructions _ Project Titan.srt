@@ -1,0 +1,775 @@
+1
+00:00:00,000 --> 00:00:03,780
+Welcome to Project Titan. We're so excited to have you here.
+
+2
+00:00:06,060 --> 00:00:09,920
+This is a wonderful, low stakes way to get involved with Merkler projects.
+
+3
+00:00:10,520 --> 00:00:12,840
+The project is one task per person.
+
+4
+00:00:13,820 --> 00:00:16,380
+You'll export your own trading history from your brokerage.
+
+5
+00:00:16,920 --> 00:00:20,960
+Then you'll explain the reasoning behind a few of your most significant trades.
+
+6
+00:00:22,740 --> 00:00:25,500
+Inside that one task, you'll fill in four sections.
+
+7
+00:00:26,080 --> 00:00:29,720
+You confirm your trader profile and upload your brokerage exports.
+
+8
+00:00:30,440 --> 00:00:34,220
+Then you write a short summary of how you trade and annotate your most
+
+9
+00:00:34,221 --> 00:00:37,540
+important trades. Plan on about two hours in total.
+
+10
+00:00:38,440 --> 00:00:42,340
+Pay is a flat $400. Once your task is approved and delivered.
+
+11
+00:00:44,140 --> 00:00:46,700
+Before you start, check the bottom line requirements.
+
+12
+00:00:47,380 --> 00:00:51,280
+Your history must span at least 24 months from your first trade to your
+
+13
+00:00:51,281 --> 00:00:55,860
+last trade. It must have at least 1,000 trades across all your
+
+14
+00:00:55,861 --> 00:00:59,800
+exports combined. And every single trade needs a timestamp,
+
+15
+00:00:59,980 --> 00:01:04,840
+with a time as well as a date. One call out about fidelity.
+
+16
+00:01:05,320 --> 00:01:08,560
+We haven't found a way to export fidelity histories with timestamps.
+
+17
+00:01:09,300 --> 00:01:11,860
+So if your trading history is only from fidelity,
+
+18
+00:01:12,360 --> 00:01:14,960
+this unfortunately disqualifies you from the project.
+
+19
+00:01:16,700 --> 00:01:19,760
+If you don't meet these requirements, please say so right away.
+
+20
+00:01:20,480 --> 00:01:24,440
+Message Kyle Neely on Slack and ask to be off-boarded from the project.
+
+21
+00:01:24,980 --> 00:01:28,540
+This will certainly not affect any future opportunities with Merckler.
+
+22
+00:01:29,040 --> 00:01:32,520
+We really appreciate your open and transparent communication.
+
+23
+00:01:34,560 --> 00:01:36,760
+Three ground rules apply to everything you do.
+
+24
+00:01:37,620 --> 00:01:40,560
+Upload only your own trading history and never edit,
+
+25
+00:01:40,840 --> 00:01:44,780
+filter, or remove any trades. Write everything in your own words,
+
+26
+00:01:45,060 --> 00:01:48,260
+since text written by A I tools is detected automatically.
+
+27
+00:01:48,920 --> 00:01:52,420
+and keep the project confidential inside Merkur channels.
+
+28
+00:01:54,020 --> 00:01:56,300
+The rest of this video has three parts.
+
+29
+00:01:57,160 --> 00:01:59,460
+First, getting into Octa, Slack and Studio.
+
+30
+00:02:00,340 --> 00:02:03,480
+Second, finding your task in Studio. Third,
+
+31
+00:02:03,800 --> 00:02:06,560
+completing your task from the upload all the way to submitting.
+
+32
+00:02:07,660 --> 00:02:10,340
+Exporting from your brokerage is covered in separate videos,
+
+33
+00:02:10,700 --> 00:02:15,400
+one for each brokerage. Part one starts in your browser.
+
+34
+00:02:16,100 --> 00:02:18,640
+Go to see dash marker dot octa dot com,
+
+35
+00:02:18,740 --> 00:02:23,120
+sign in with the personal email you used for your work dot marker dot
+
+36
+00:02:23,121 --> 00:02:28,020
+com profile. Your new marker dot expert address can't sign in to octa.
+
+37
+00:02:29,780 --> 00:02:32,340
+Octa then asks you to verify that it's really you,
+
+38
+00:02:32,660 --> 00:02:36,420
+for example with a push notification. If it asks you to set up a
+
+39
+00:02:36,421 --> 00:02:39,420
+paski, use chrome and not an incognito window.
+
+40
+00:02:41,260 --> 00:02:43,620
+Once you're in, you land on your octa dashboard.
+
+41
+00:02:43,621 --> 00:02:46,280
+It has a tile for every app you need,
+
+42
+00:02:46,480 --> 00:02:49,740
+including Studio, Slack, and your Merkered.expert email.
+
+43
+00:02:50,520 --> 00:02:52,840
+Everything for this project opens from here.
+
+44
+00:02:54,500 --> 00:02:57,080
+Click the Slack Enterprise tile to open Slack.
+
+45
+00:02:57,880 --> 00:03:01,980
+Slack access can take up to 24 hours to appear after onboarding.
+
+46
+00:03:02,480 --> 00:03:04,880
+So if the tile isn't there yet, give it a day.
+
+47
+00:03:06,500 --> 00:03:09,400
+In Slack, your channels are listed in the left sidebar.
+
+48
+00:03:09,401 --> 00:03:13,000
+Your own Slack name starts with EXP in brackets.
+
+49
+00:03:13,660 --> 00:03:16,360
+Watch the Announcements channel for project updates.
+
+50
+00:03:17,880 --> 00:03:22,040
+For any question about the project, use the project Tighten Help Desk Channel.
+
+51
+00:03:22,560 --> 00:03:24,640
+This is where general questions go,
+
+52
+00:03:25,020 --> 00:03:29,620
+and where most answers already live. When you post a question,
+
+53
+00:03:29,980 --> 00:03:33,160
+Tag Maven, our project assistant. Type it Maven,
+
+54
+00:03:33,480 --> 00:03:37,640
+then your question and send it. Maven replies in a thread under your message.
+
+55
+00:03:38,280 --> 00:03:41,500
+If Maven can't answer, the project team follows up.
+
+56
+00:03:43,100 --> 00:03:45,680
+You'll also be added to a channel for your brokerage,
+
+57
+00:03:45,960 --> 00:03:50,540
+like Project Titan Robinhood. Ask questions about exporting your history there.
+
+58
+00:03:51,500 --> 00:03:54,960
+Other experts on the project who use the same brokerage can help you get
+
+59
+00:03:54,961 --> 00:03:59,640
+it right. Message Kyle directly only for personal or
+
+60
+00:03:59,641 --> 00:04:04,200
+unique issues. Include your trader ID and a screenshot if something looks
+
+61
+00:04:04,201 --> 00:04:07,720
+wrong in studio. And if Octa won't let you in at all,
+
+62
+00:04:08,040 --> 00:04:10,240
+reply to the project Titan email from Kyle,
+
+63
+00:04:10,760 --> 00:04:13,160
+with the email you're using and a screenshot of the error.
+
+64
+00:04:14,920 --> 00:04:17,320
+Part 2 is finding your task in Studio.
+
+65
+00:04:17,960 --> 00:04:23,140
+On your Octa dashboard, click the Studio tile or go to Studio.merk.com.
+
+66
+00:04:24,820 --> 00:04:29,300
+Studio opens on the project guide. It links to the full instruction guide.
+
+67
+00:04:29,860 --> 00:04:34,100
+To open the guide, you must be signed in with your Marker.expert email through
+
+68
+00:04:34,101 --> 00:04:37,780
+OCTA. Keep the guide's requirements tab open while you work.
+
+69
+00:04:39,620 --> 00:04:43,320
+First, check that you're in the project Titan workspace at the top of the
+
+70
+00:04:43,321 --> 00:04:46,020
+left panel. If it shows another project,
+
+71
+00:04:46,280 --> 00:04:50,840
+click it and switch to project Titan. Then in the left
+
+72
+00:04:50,841 --> 00:04:53,240
+panel, open dashboards and click my task.
+
+73
+00:04:53,880 --> 00:04:57,080
+Your task is already assigned to you, so there's nothing to claim.
+
+74
+00:04:58,980 --> 00:05:01,540
+Don't worry if my task is empty when you first join.
+
+75
+00:05:02,380 --> 00:05:06,700
+Your task is created automatically three to six hours after you sign your data
+
+76
+00:05:06,701 --> 00:05:11,220
+licensing agreement. So please be patient and check back a little later.
+
+77
+00:05:12,960 --> 00:05:16,420
+Once your task is there, it shows up as one row with the status
+
+78
+00:05:16,421 --> 00:05:19,180
+in progress. Click it to open your task.
+
+79
+00:05:20,900 --> 00:05:22,960
+Part three is completing your task.
+
+80
+00:05:23,500 --> 00:05:27,040
+The task page has the instructions in a panel on the left and they
+
+81
+00:05:27,041 --> 00:05:30,680
+match the guide. On the right is the Auto QC card,
+
+82
+00:05:31,100 --> 00:05:35,400
+followed by the four sections you fill in. Your fields stay editable until you
+
+83
+00:05:35,401 --> 00:05:39,020
+submit. Start with your trader profile.
+
+84
+00:05:39,480 --> 00:05:42,620
+Your trader ID is already filled in, so leave it as is.
+
+85
+00:05:43,460 --> 00:05:45,880
+For history start, enter the date of your first trade.
+
+86
+00:05:46,740 --> 00:05:49,680
+For history end, enter the date you downloaded your export.
+
+87
+00:05:50,620 --> 00:05:53,480
+Then select every platform that appears in your exports.
+
+88
+00:05:55,380 --> 00:05:59,520
+Next comes your trading history, how to export it depends on your brokerage,
+
+89
+00:05:59,680 --> 00:06:02,740
+and each brokerage has its own video. Here,
+
+90
+00:06:03,000 --> 00:06:07,600
+we cover what your upload has to include. Your export must
+
+91
+00:06:07,601 --> 00:06:11,160
+include a timestamp for every trade, with both a date and a time.
+
+92
+00:06:11,820 --> 00:06:16,000
+It also needs enough information for us to work out each trade's symbol and
+
+93
+00:06:16,001 --> 00:06:18,200
+security name. Then the side,
+
+94
+00:06:18,380 --> 00:06:21,300
+which is a buy or a sell, and the quantity of units bought or
+
+95
+00:06:21,301 --> 00:06:23,540
+sold. And finally the price,
+
+96
+00:06:23,900 --> 00:06:28,440
+the asset type and the platform. Buies and sales of stocks,
+
+97
+00:06:28,960 --> 00:06:31,060
+ETFs and options count as trades.
+
+98
+00:06:31,620 --> 00:06:34,780
+That includes short sales, assignments and exercises.
+
+99
+00:06:35,820 --> 00:06:39,360
+Crypto, futures, Forex and CFD trades are allowed,
+
+100
+00:06:39,840 --> 00:06:42,320
+but they can't make up the majority of your trading history.
+
+101
+00:06:43,300 --> 00:06:47,320
+Deposits, transfers, fees and cancelled orders don't count as trades at all.
+
+102
+00:06:47,920 --> 00:06:51,300
+Leave those rows in your file anyway and just don't count them.
+
+103
+00:06:52,860 --> 00:06:55,340
+Your upload needs at least 1,000 trades.
+
+104
+00:06:56,040 --> 00:07:00,380
+It also needs at least 24 months between the first transaction and the last
+
+105
+00:07:00,381 --> 00:07:04,060
+one. Partial fills of the same order count as one trade.
+
+106
+00:07:05,720 --> 00:07:09,800
+You can upload up to six files. They can come from more than one
+
+107
+00:07:09,801 --> 00:07:13,460
+brokerage as long as each file has all of the required information.
+
+108
+00:07:13,461 --> 00:07:17,380
+We aggregate them together into your full trading history,
+
+109
+00:07:17,740 --> 00:07:20,220
+and overlapping date ranges are handled for you.
+
+110
+00:07:22,260 --> 00:07:25,080
+Upload the original files from your brokerage, as CSV,
+
+111
+00:07:25,500 --> 00:07:28,060
+Excel, or PDF. Screenshots,
+
+112
+00:07:28,420 --> 00:07:30,660
+zip files, and third-party tools aren't accepted.
+
+113
+00:07:31,520 --> 00:07:35,160
+For workbook has several tabs, export each account as its own file.
+
+114
+00:07:35,780 --> 00:07:39,700
+Don't edit or delete any trades. Blackout account numbers,
+
+115
+00:07:40,140 --> 00:07:42,160
+balances, and personal details if you can.
+
+116
+00:07:42,161 --> 00:07:44,580
+If you miss any, don't worry.
+
+117
+00:07:45,040 --> 00:07:48,780
+Personal details are removed for you when we create your normalized C-SV.
+
+118
+00:07:50,440 --> 00:07:55,240
+To upload, find original brokerage export in the Trading History section and
+
+119
+00:07:55,241 --> 00:07:59,900
+click Upload File. We convert your files to a standard format automatically,
+
+120
+00:08:00,220 --> 00:08:02,980
+so there's no need to clean up columns or merge files.
+
+121
+00:08:04,780 --> 00:08:08,980
+Next is your trading-style summary of 100-250 words.
+
+122
+00:08:09,660 --> 00:08:12,420
+cover your strategy, your typical holding period,
+
+123
+00:08:12,640 --> 00:08:15,140
+the instruments you trade, and the platforms you use.
+
+124
+00:08:15,620 --> 00:08:18,620
+The word counter under the box tells you when you're in range.
+
+125
+00:08:20,360 --> 00:08:24,340
+Now for the trade annotations, pick the trades that mattered most to you.
+
+126
+00:08:25,000 --> 00:08:28,780
+That means big gains, big losses, or trades you made with high conviction.
+
+127
+00:08:29,420 --> 00:08:34,000
+Stock trades are preferred. Each annotation card is
+
+128
+00:08:34,001 --> 00:08:37,220
+one real trade from your export. Copy the symbol,
+
+129
+00:08:37,460 --> 00:08:39,560
+security name, date and time, side,
+
+130
+00:08:39,880 --> 00:08:42,520
+quantity and price straight from the export row so they match.
+
+131
+00:08:43,400 --> 00:08:46,120
+Set the asset type correctly and pick the platform.
+
+132
+00:08:46,700 --> 00:08:50,820
+Then choose whether the position is closed or still open and tag why the
+
+133
+00:08:50,821 --> 00:08:55,380
+trade matters. Your entry and exit reasoning follows
+
+134
+00:08:55,381 --> 00:08:58,280
+our template with four parts. Thesis,
+
+135
+00:08:58,660 --> 00:09:02,740
+I decided to make this trade because in one or two sentences the single
+
+136
+00:09:02,741 --> 00:09:05,480
+idea that justified putting money on it.
+
+137
+00:09:05,740 --> 00:09:09,360
+Evidence, what happened in the world on the chart or in the filings that
+
+138
+00:09:09,361 --> 00:09:11,380
+led you to act? Analysis,
+
+139
+00:09:11,820 --> 00:09:15,740
+why did that evidence matter for this trade? Connect it to the instrument,
+
+140
+00:09:16,100 --> 00:09:19,400
+the size, the timing, and what would have told you the thesis was wrong?
+
+141
+00:09:20,380 --> 00:09:24,820
+Trading strategy alignment is this trade typical of how you trade or a departure
+
+142
+00:09:24,821 --> 00:09:29,460
+from it. These four headers are already pre-filled in the reasoning box on
+
+143
+00:09:29,461 --> 00:09:33,360
+every card. Right under each one and don't delete any of them.
+
+144
+00:09:34,960 --> 00:09:39,400
+Your reasoning must show a concrete decision process in your own thought process at
+
+145
+00:09:39,401 --> 00:09:42,460
+the time. Not I had a good feeling about Tesla,
+
+146
+00:09:43,040 --> 00:09:45,740
+instead name what you saw, a price level,
+
+147
+00:09:45,960 --> 00:09:48,420
+a headline and earnings number, or a rule you follow.
+
+148
+00:09:50,140 --> 00:09:53,080
+Every card also has a required reflection field.
+
+149
+00:09:53,600 --> 00:09:56,040
+This is a look back on the result of the trade,
+
+150
+00:09:56,380 --> 00:10:00,860
+where you write lucky or wrong. What would you change and would you make
+
+151
+00:10:00,861 --> 00:10:04,040
+the trade again? Did it change your trading strategy?
+
+152
+00:10:05,020 --> 00:10:07,340
+Keep it to hindsight and don't repeat your reasoning.
+
+153
+00:10:09,180 --> 00:10:13,740
+Now the word counts. Every card needs at least 80 words of reasoning and
+
+154
+00:10:13,741 --> 00:10:17,300
+at least 40 words of reflection. Across all of your cards,
+
+155
+00:10:17,760 --> 00:10:20,100
+your reasoning must total at least 800 words.
+
+156
+00:10:20,620 --> 00:10:24,020
+You need at least 5 cards, and the card suggests 8 to 10.
+
+157
+00:10:25,740 --> 00:10:28,160
+We encourage you to annotate more trades,
+
+158
+00:10:28,440 --> 00:10:31,620
+rather than write a ton of words about a few trades just to hit
+
+159
+00:10:31,621 --> 00:10:36,260
+the word count. Covering more trades gives your task a higher likelihood of
+
+160
+00:10:36,261 --> 00:10:40,980
+approval. Please do not use an eye to author your annotations.
+
+161
+00:10:41,800 --> 00:10:43,960
+Spell check and light grammar fixes are fine,
+
+162
+00:10:44,180 --> 00:10:48,980
+but the words must be yours. Text written by an eye is detected automatically,
+
+163
+00:10:49,520 --> 00:10:52,620
+blocks your submission, and can lead to off-boarding from the project.
+
+164
+00:10:54,320 --> 00:10:57,960
+When every section is filled in, scroll up to the Auto QC card,
+
+165
+00:10:58,280 --> 00:11:02,480
+and click Run Auto QC. It checks your task against the requirements.
+
+166
+00:11:04,400 --> 00:11:07,780
+Auto QC can take a while, usually 10 to 15 minutes,
+
+167
+00:11:08,100 --> 00:11:11,960
+and sometimes longer. Studio runs Auto QC in a queue,
+
+168
+00:11:12,320 --> 00:11:15,200
+so when lots of experts are working at once, it runs slower.
+
+169
+00:11:16,040 --> 00:11:19,660
+Clicking it again is never useful, because it just moves you to the back
+
+170
+00:11:19,661 --> 00:11:23,660
+of the queue. So click once and check back in about 30 minutes.
+
+171
+00:11:25,260 --> 00:11:28,180
+When it finishes, the card shows how many checks failed.
+
+172
+00:11:29,020 --> 00:11:32,180
+Some results are non-blocking, so they won't stop you from submitting.
+
+173
+00:11:33,240 --> 00:11:35,540
+Blocking results will, fix what's flagged,
+
+174
+00:11:35,600 --> 00:11:40,220
+then run Auto QC again. If your certain a blocking flag
+
+175
+00:11:40,221 --> 00:11:44,760
+is wrong, you can dispute it. Click dispute under that flag and type
+
+176
+00:11:44,761 --> 00:11:48,280
+the reason for your dispute. Then click Submit Dispute.
+
+177
+00:11:48,640 --> 00:11:51,960
+Also message Kyle on Slack so he can calibrate Auto QC.
+
+178
+00:11:53,620 --> 00:11:57,420
+The actions panel lists anything still needed before you can submit.
+
+179
+00:11:58,400 --> 00:12:00,940
+Once every blocking flag is fixed or disputed,
+
+180
+00:12:01,180 --> 00:12:05,080
+click Submit for review. After you submit,
+
+181
+00:12:05,420 --> 00:12:08,220
+your task disappears from your dashboard and that's expected.
+
+182
+00:12:08,800 --> 00:12:12,840
+If it's sent back for edits, you'll be notified and it reappears in my
+
+183
+00:12:12,841 --> 00:12:16,000
+task as needs edits. Read the reviewer feedback,
+
+184
+00:12:16,280 --> 00:12:18,600
+fix it, run AutoQC and resubmit.
+
+185
+00:12:19,200 --> 00:12:22,120
+Once it's approved and delivered, you'll be notified too,
+
+186
+00:12:22,520 --> 00:12:26,520
+and pay follows delivery. Before you submit,
+
+187
+00:12:26,820 --> 00:12:29,360
+run one last check. 24 months,
+
+188
+00:12:29,640 --> 00:12:31,940
+a thousand trades, and a time on every trade.
+
+189
+00:12:32,400 --> 00:12:34,540
+A profile that matches your exports,
+
+190
+00:12:34,960 --> 00:12:37,000
+and a summary that covers all four topics.
+
+191
+00:12:37,560 --> 00:12:40,560
+At least five cards, each matching a real trade,
+
+192
+00:12:40,880 --> 00:12:45,500
+with 800 words of reasoning. Everything in your own words and auto-QC
+
+193
+00:12:45,501 --> 00:12:50,540
+passing. Questions go to the Helpdesk channel with MavenTact.
+
+194
+00:12:51,600 --> 00:12:54,660
+Welcome aboard and thank you for being part of Project Titan.

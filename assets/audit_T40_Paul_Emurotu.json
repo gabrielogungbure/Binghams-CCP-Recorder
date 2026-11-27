@@ -1,0 +1,112 @@
+{
+ "format": "p3b-audit-v1",
+ "kit_version": "7f69fc9ddd09",
+ "rules": "rules v2",
+ "unit_id": "T40",
+ "annotator": "Paul Emurotu",
+ "exported": "2026-11-16T15:42:17.200Z",
+ "n_items": 9,
+ "n_done": 9,
+ "labels": {
+  "T40-01": {
+   "loci": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "false_claim": false,
+   "note": "",
+   "seconds": 152.4,
+   "answered_at": "2026-11-16T15:24:31.224Z"
+  },
+  "T40-02": {
+   "loci": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "false_claim": true,
+   "note": "",
+   "seconds": 208,
+   "answered_at": "2026-11-16T15:26:54.516Z"
+  },
+  "T40-03": {
+   "loci": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "false_claim": true,
+   "note": "",
+   "seconds": 21.8,
+   "answered_at": "2026-11-16T15:37:39.718Z"
+  },
+  "T40-04": {
+   "loci": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "note": "",
+   "seconds": 17.8,
+   "answered_at": "2026-11-16T15:38:07.520Z"
+  },
+  "T40-05": {
+   "loci": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "false_claim": true,
+   "note": "",
+   "seconds": 44.5,
+   "answered_at": "2026-11-16T15:39:53.339Z"
+  },
+  "T40-06": {
+   "loci": [],
+   "false_claim": true,
+   "note": "",
+   "seconds": 2.7,
+   "answered_at": "2026-11-16T15:40:04.715Z"
+  },
+  "T40-07": {
+   "loci": [],
+   "false_claim": false,
+   "note": "",
+   "seconds": 13.9,
+   "answered_at": "2026-11-16T15:40:11.533Z"
+  },
+  "T40-08": {
+   "loci": [],
+   "false_claim": true,
+   "note": "",
+   "seconds": 11.3,
+   "answered_at": "2026-11-16T15:40:49.391Z"
+  },
+  "T40-09": {
+   "loci": [],
+   "false_claim": false,
+   "note": "",
+   "seconds": 50.8,
+   "answered_at": "2026-11-16T15:40:57.983Z"
+  }
+ },
+ "unit_ratings": {
+  "genuine": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "realism": {
+   "": 1
+  },
+  "note": ""
+ }
+}

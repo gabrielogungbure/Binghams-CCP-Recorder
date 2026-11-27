@@ -1,0 +1,20 @@
+nonprod_type_key,TypeDescription,ReferenceUnit,count
+,,,4598990
+3,SCRAP,Pounds,549788
+2,CORP DOWN,,341193
+6,N.R.S.,Pounds,161860
+7,GASKET,Each,114485
+5,DOWN TIME,,75602
+4,QA SAMPLE,,64752
+8,MAINTENANCE,,11424
+1,CHG OVER,,2527
+0,,,97
+4317,,,3
+4262,,,2
+4314,,,2
+4285,,,2
+4292,,,2
+4336,,,1
+4290,,,1
+4321,,,1
+NonProdType,,,1
